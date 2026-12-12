@@ -1,4 +1,44 @@
+<?php
+require_once 'functions.php';
+require_once 'functions.php';
 
+$featuredCourses = [
+	[
+		"title" => "Programming",
+		"description" => "Learn basic programming and coding.",
+		"image" => "images/programming.jpg",
+		"alt" => "programming",
+		"category" => [
+			"Level" => "Beginner",
+			"Length" => "6 weeks"
+		]
+	],
+	[
+		"title" => "Computer Science",
+		"description" => "Learn about computers and technology.",
+		"image" => "images/computer.jpg",
+		"alt" => "computer",
+		"category" => [
+			"Level" => "Beginner",
+			"Length" => "4 weeks"
+		]
+	],
+	[
+		"title" => "Database",
+		"description" => "Learn how to store and manage data.",
+		"image" => "images/database.jpg",
+		"alt" => "database",
+		"category" => [
+			"Level" => "Intermediate",
+			"Length" => "5 weeks"
+		]
+	]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -44,23 +84,42 @@
 				<h2>Courses</h2>
 
 				<div class="courses">
-					<article>
-						<h3>Programming</h3>
-						<img src="images/programming.jpg" alt="programming">
-						<p>Learn basic programming and coding.</p>
-					</article>
-
-					<article>
-						<h3>Computer Science</h3>
-						<img src="images/computer.jpg" alt="computer">
-						<p>Learn about computers and technology.</p>
-					</article>
-
-					<article>
-						<h3>Database</h3>
-						<p>Learn how to store and manage data.</p>
-					</article>
+					<?php foreach ($featuredCourses as $course): ?>
+						<article>
+							<h3><?= $course["title"] ?></h3>
+							<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+							<p><?= $course["description"] ?></p>
+							<span><?= $course["category"]["Level"] ?> - <?= $course["category"]["Length"] ?></span>
+						</article>
+					<?php endforeach; ?>
 				</div>
+			</section>
+
+			<section>
+				<h2>Beginner Courses</h2>
+
+				<div class="courses">
+					<?php foreach ($beginnerCourses as $course): ?>
+						<article>
+							<h3><?= $course["title"] ?></h3>
+							<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+							<p><?= $course["description"] ?></p>
+							<span><?= $course["category"]["Level"] ?> - <?= $course["category"]["Length"] ?></span>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<section>
+				<h2>Course at a glance</h2>
+
+				<ul>
+					<?php foreach ($courseSummaries as $summary): ?>
+						<li><?= $summary ?></li>
+					<?php endforeach; ?>
+				</ul>
+
+				<p>Total study time: <?= formatDuration($totalWeeks) ?></p>
 			</section>
 
 			<section id="media">
